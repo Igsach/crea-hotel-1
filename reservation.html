@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Room Reservation & Availability | Crea Hotels</title>
+  <meta name="description" content="Search available rooms, calculate sample nightly rates, and submit a reservation enquiry at Crea Hotels.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="header-mount"></div>
+  <main>
+
+        <section class="page-banner"><div class="container"><div class="crumb"><a href="index.html">Home</a> / Reservation</div><h1>Room Reservation &amp; Rate Calculator</h1><p>Select your stay dates, guests, and room category to preview sample pricing and submit a reservation enquiry.</p></div></section>
+        <section class="section"><div class="container">
+          <div class="demo-banner"><strong>Simulated Booking Notice:</strong> All room availability, nightly tariffs, and tax calculations are demonstration data. Submitting this form logs a demo enquiry and does not process real bookings or payments.</div>
+
+          <form id="reservation-form" novalidate>
+            <!-- Step 1: Dates & Guests -->
+            <div class="card" style="padding:28px;margin-bottom:28px;border-top:4px solid var(--gold);">
+              <h3 style="margin-bottom:14px;">1. Select Stay Dates, Guests &amp; Rooms</h3>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;align-items:end;">
+                <div class="form-group" style="margin:0;"><label for="res-ci">Check-In Date *</label><input type="date" id="res-ci" class="form-control" required></div>
+                <div class="form-group" style="margin:0;"><label for="res-co">Check-Out Date *</label><input type="date" id="res-co" class="form-control" required></div>
+                <div class="form-group" style="margin:0;"><label for="res-adults">Adults</label><select id="res-adults" class="form-control"><option value="1">1 Adult</option><option value="2" selected>2 Adults</option><option value="3">3 Adults</option><option value="4">4 Adults</option><option value="6">6 Adults</option></select></div>
+                <div class="form-group" style="margin:0;"><label for="res-children">Children</label><select id="res-children" class="form-control"><option value="0" selected>0 Children</option><option value="1">1 Child</option><option value="2">2 Children</option><option value="3">3 Children</option></select></div>
+                <div class="form-group" style="margin:0;"><label for="res-rooms">Rooms</label><select id="res-rooms" class="form-control"><option value="1" selected>1 Room</option><option value="2">2 Rooms</option><option value="3">3 Rooms</option></select></div>
+                <button type="button" id="res-search-btn" class="btn btn-charcoal" style="height:46px;">Search Rooms</button>
+              </div>
+              <div id="res-date-error" style="display:none;color:#991B1B;font-size:0.86rem;margin-top:10px;font-weight:600;">Check-Out date must be at least 1 night after Check-In date.</div>
+            </div>
+
+            <!-- Step 2 & 3: Available Rooms + Summary & Guest Details -->
+            <div class="grid-2" style="gap:32px;align-items:start;">
+              <div>
+                <h3 style="margin-bottom:14px;">2. Select Available Room Category (Demo)</h3>
+                <div id="res-available-rooms" style="display:flex;flex-direction:column;gap:14px;"></div>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:24px;">
+                <div class="card" style="padding:26px;background:var(--ivory);">
+                  <h3 style="margin-bottom:12px;">3. Booking Summary &amp; Sample Price</h3>
+                  <div id="res-summary"></div>
+                </div>
+
+                <div class="card" style="padding:28px;border-top:4px solid var(--charcoal);">
+                  <h3 style="margin-bottom:14px;">4. Guest Details &amp; Submit Enquiry</h3>
+                  <div class="form-grid">
+                    <div class="form-group"><label>Guest Full Name *</label><input name="name" class="form-control" required placeholder="e.g., Arjun Deshmukh"><span class="err-msg">Required</span></div>
+                    <div class="form-group"><label>Mobile / WhatsApp *</label><input type="tel" name="phone" class="form-control" required placeholder="10-digit mobile"><span class="err-msg">Valid 10-digit mobile</span></div>
+                    <div class="form-group full"><label>Email Address *</label><input type="email" name="email" class="form-control" required placeholder="guest@example.com"><span class="err-msg">Valid email</span></div>
+                    <div class="form-group full"><label>Special Requests (Optional)</label><textarea name="notes" rows="2" class="form-control" placeholder="Airport transfer, high floor, celebration note..."></textarea></div>
+                  </div>
+                  <button type="submit" class="btn btn-gold" style="width:100%;">Submit Reservation Enquiry (Demo)</button>
+                  <div class="alert" role="status"></div>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div></section>
+        
+  </main>
+  <div id="footer-mount"></div>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

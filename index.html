@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luxury Urban Hotel & Suites | Crea Hotels</title>
+  <meta name="description" content="Crea Hotels — Stay Beyond Ordinary. Upscale luxury hotel demo featuring refined suites, fine dining, spa, and reservation enquiry.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="header-mount"></div>
+  <main>
+
+        <!-- Full-Screen Cinematic Hero -->
+        <section class="hero">
+          <div class="hero-bg" aria-hidden="true"></div>
+          <div class="hero-overlay" aria-hidden="true"></div>
+          <div class="container">
+            <div class="hero-content">
+              <span class="eyebrow" style="color:var(--gold);">Luxury Urban Sanctuary • Demonstration Property</span>
+              <h1>Stay Beyond Ordinary. <span>Experience Exceptional Hospitality.</span></h1>
+              <p class="hero-desc">
+                An intimate collection of tailored rooms, penthouse suites, fine dining, and restorative spa rituals designed for effortless urban luxury.
+              </p>
+              <div class="hero-btns">
+                <a href="reservation.html" class="btn btn-gold">Check Availability</a>
+                <a href="rooms.html" class="btn btn-outline-light">Explore Rooms &amp; Suites</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Floating Quick Availability Strip -->
+        <section class="booking-strip-wrap" aria-label="Quick Availability Search">
+          <div class="container">
+            <form id="home-avail-form" class="booking-strip">
+              <div class="form-group" style="margin:0;"><label for="hs-ci">Check-In</label><input type="date" id="hs-ci" class="form-control" required></div>
+              <div class="form-group" style="margin:0;"><label for="hs-co">Check-Out</label><input type="date" id="hs-co" class="form-control" required></div>
+              <div class="form-group" style="margin:0;"><label for="hs-adults">Adults</label><select id="hs-adults" class="form-control"><option value="1">1 Adult</option><option value="2" selected>2 Adults</option><option value="3">3 Adults</option><option value="4">4 Adults</option></select></div>
+              <div class="form-group" style="margin:0;"><label for="hs-rooms">Rooms</label><select id="hs-rooms" class="form-control"><option value="1" selected>1 Room</option><option value="2">2 Rooms</option><option value="3">3 Rooms</option></select></div>
+              <button type="submit" class="btn btn-charcoal" style="height:46px;">Search Rooms</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- About Crea Hotels -->
+        <section class="section">
+          <div class="container grid-2" style="align-items:center;gap:52px;">
+            <div>
+              <span class="eyebrow">Our Heritage</span>
+              <h2 class="section-title">Architectural Calm Meets Intuitive Service</h2>
+              <p style="color:var(--muted);margin-bottom:16px;">
+                Crafted in warm travertine, brushed champagne brass, and hand-finished teak, Crea Hotels offers a serene pause from the tempo of the city.
+              </p>
+              <p style="color:var(--muted);margin-bottom:26px;">
+                Whether arriving for a global boardroom summit, a weekend culinary escape, or an intimate celebration, our concierge anticipates every detail with quiet grace.
+              </p>
+              <a href="about.html" class="btn btn-outline btn-sm">Discover Our Story</a>
+            </div>
+            <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1000&q=80" alt="Crea Hotels marble lobby lounge" style="border-radius:14px;box-shadow:var(--shadow-md);" loading="lazy">
+          </div>
+        </section>
+
+        <!-- Featured Rooms & Suites -->
+        <section class="section section-ivory">
+          <div class="container">
+            <div class="section-header" style="display:flex;justify-content:space-between;align-items:flex-end;max-width:100%;flex-wrap:wrap;gap:16px;">
+              <div style="max-width:620px;">
+                <span class="eyebrow">Accommodations</span>
+                <h2 class="section-title">Featured Rooms &amp; Suites</h2>
+                <p class="section-sub">Five tailored categories designed for restorative sleep and refined living. (Sample demo tariffs)</p>
+              </div>
+              <a href="rooms.html" class="btn btn-outline btn-sm">View All 5 Categories &rarr;</a>
+            </div>
+            <div class="grid-3" id="home-rooms"></div>
+          </div>
+        </section>
+
+        <!-- Hotel Amenities -->
+        <section class="section">
+          <div class="container">
+            <div class="section-header" style="display:flex;justify-content:space-between;align-items:flex-end;max-width:100%;flex-wrap:wrap;gap:16px;">
+              <div style="max-width:620px;">
+                <span class="eyebrow">Curated Comforts</span>
+                <h2 class="section-title">Hotel Amenities &amp; Wellness</h2>
+                <p class="section-sub">From our 25-metre courtyard pool and Aura Holistic Spa to 24×7 valet and concierge.</p>
+              </div>
+              <a href="amenities.html" class="btn btn-outline btn-sm">All 9 Amenities &rarr;</a>
+            </div>
+            <div class="grid-3" id="home-amenities"></div>
+          </div>
+        </section>
+
+        <!-- Dining & Spa Split Feature -->
+        <section class="section section-charcoal">
+          <div class="container grid-2" style="align-items:center;gap:48px;">
+            <div>
+              <span class="eyebrow">Gastronomy &amp; Sanctuary</span>
+              <h2 class="section-title">The Verandah Dining &amp; Aura Spa</h2>
+              <p class="section-sub" style="margin-bottom:22px;">
+                Savour slow-braised regional Indian delicacies and Mediterranean plates overlooking our lantern-lit pool, followed by bespoke botanical spa rituals.
+              </p>
+              <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                <a href="dining.html" class="btn btn-gold btn-sm">Explore Dining &amp; Menu</a>
+                <a href="experiences.html" class="btn btn-outline-light btn-sm">Guest Experiences</a>
+              </div>
+            </div>
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80" alt="The Verandah Fine Dining Restaurant" style="border-radius:14px;border:1px solid rgba(197,164,109,0.4);" loading="lazy">
+          </div>
+        </section>
+
+        <!-- Events & Corporate Facilities -->
+        <section class="section">
+          <div class="container grid-2" style="gap:30px;">
+            <article class="card"><div class="card-body" style="padding:32px;">
+              <span class="eyebrow">Celebrations</span>
+              <h3 style="font-size:1.65rem;margin-bottom:10px;">Weddings &amp; Private Galas</h3>
+              <p style="color:var(--muted);margin-bottom:20px;">Pillarless Grand Ballroom for up to 400 guests and open-air Courtyard Pavilion Lawn with bespoke culinary curation.</p>
+              <a href="events.html" class="btn btn-outline btn-sm" style="align-self:flex-start;">Explore Events &amp; Weddings</a>
+            </div></article>
+            <article class="card" style="background:var(--ivory);"><div class="card-body" style="padding:32px;">
+              <span class="eyebrow">Executive Hospitality</span>
+              <h3 style="font-size:1.65rem;margin-bottom:10px;">Corporate Meetings &amp; Summits</h3>
+              <p style="color:var(--muted);margin-bottom:20px;">Summit Conference Hall and three executive boardrooms with 4K video conferencing and dedicated hospitality planners.</p>
+              <a href="meetings.html" class="btn btn-charcoal btn-sm" style="align-self:flex-start;">Corporate Meetings</a>
+            </div></article>
+          </div>
+        </section>
+
+        <!-- Special Packages -->
+        <section class="section section-ivory">
+          <div class="container">
+            <div class="section-header" style="display:flex;justify-content:space-between;align-items:flex-end;max-width:100%;flex-wrap:wrap;gap:16px;">
+              <div><span class="eyebrow">Seasonal Privileges</span><h2 class="section-title">Special Offers &amp; Packages</h2></div>
+              <a href="offers.html" class="btn btn-outline btn-sm">All Offers &rarr;</a>
+            </div>
+            <div class="grid-3" id="home-offers"></div>
+          </div>
+        </section>
+
+        <!-- Guest Reviews -->
+        <section class="section">
+          <div class="container">
+            <div class="section-header center">
+              <span class="eyebrow">Guest Impressions (Sample)</span>
+              <h2 class="section-title">Words from Our Guests</h2>
+            </div>
+            <div class="grid-3" id="home-reviews"></div>
+            <div style="text-align:center;margin-top:28px;"><a href="reviews.html" class="btn btn-outline btn-sm">Read All Reviews</a></div>
+          </div>
+        </section>
+
+        <!-- Gallery Preview & Location -->
+        <section class="section section-ivory">
+          <div class="container">
+            <div class="section-header" style="display:flex;justify-content:space-between;align-items:flex-end;max-width:100%;flex-wrap:wrap;gap:16px;">
+              <div><span class="eyebrow">Visual Journey</span><h2 class="section-title">Hotel Gallery</h2></div>
+              <a href="gallery.html" class="btn btn-outline btn-sm">Open Full Gallery &rarr;</a>
+            </div>
+            <div class="grid-4" id="home-gallery"></div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container grid-2" style="align-items:center;gap:40px;">
+            <div>
+              <span class="eyebrow">Prime Address</span>
+              <h2 class="section-title">In the Heart of Koregaon Park Annexe</h2>
+              <p style="color:var(--muted);margin-bottom:14px;">1 Grand Boulevard, Koregaon Park Annexe, Pune 411036 (Demo Property) — 15 minutes from the airport and business districts.</p>
+              <a href="contact.html" class="btn btn-charcoal btn-sm">Directions &amp; Concierge</a>
+            </div>
+            <iframe title="Crea Hotels Location Map" src="https://www.openstreetmap.org/export/embed.html?bbox=73.89%2C18.53%2C73.92%2C18.55&layer=mapnik" style="width:100%;height:260px;border:1px solid var(--border);border-radius:12px;" loading="lazy"></iframe>
+          </div>
+        </section>
+        
+  </main>
+  <div id="footer-mount"></div>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
