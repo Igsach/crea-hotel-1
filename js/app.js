@@ -39,6 +39,19 @@ function saveReservations(list) {
   localStorage.setItem("ch_reservations", JSON.stringify(list));
 }
 
+const HOTEL_ICONS = {
+  menu: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>`,
+  chevronDown: `<svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`,
+  close: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`,
+  ruler: `<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>`,
+  bed: `<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>`,
+  user: `<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`,
+  sparkle: `<svg class="icon-xs" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>`,
+  star: `<svg class="icon-xs" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+  phone: `<svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`
+};
+const FIVE_STARS = HOTEL_ICONS.star.repeat(5);
+
 /* ---------- Header & Footer Shell ---------- */
 function renderShell() {
   const p = curPage();
@@ -46,13 +59,31 @@ function renderShell() {
 
   const hm = document.getElementById("header-mount");
   if (hm) {
+    const mqGroup = `
+      <span class="top-bar-marquee-group">
+        <span class="top-bar-marquee-item"><span class="top-tag">Crea Hotels</span></span>
+        <span class="top-bar-marquee-sep" aria-hidden="true"></span>
+        <span class="top-bar-marquee-item">Check-In: ${HOTEL_CONFIG.checkinTime} | Check-Out: ${HOTEL_CONFIG.checkoutTime}</span>
+        <span class="top-bar-marquee-sep" aria-hidden="true"></span>
+        <a class="top-bar-marquee-item" href="tel:${HOTEL_CONFIG.whatsapp}">${HOTEL_ICONS.phone} ${HOTEL_CONFIG.phone}</a>
+        <span class="top-bar-marquee-sep" aria-hidden="true"></span>
+        <a class="top-bar-marquee-item" href="dashboard.html" style="color:var(--gold);">Demo Reservation Dashboard</a>
+        <span class="top-bar-marquee-sep" aria-hidden="true"></span>
+      </span>
+    `;
     hm.innerHTML = `
       <div class="top-bar">
         <div class="container top-bar-inner">
           <div><span class="top-tag">Crea Hotels</span> &nbsp; Check-In: ${HOTEL_CONFIG.checkinTime} &nbsp;|&nbsp; Check-Out: ${HOTEL_CONFIG.checkoutTime}</div>
           <div style="display:flex;gap:18px;flex-wrap:wrap;">
-            <a href="tel:${HOTEL_CONFIG.whatsapp}">${HOTEL_CONFIG.phone}</a>
+            <a href="tel:${HOTEL_CONFIG.whatsapp}" class="icon-inline">${HOTEL_ICONS.phone} ${HOTEL_CONFIG.phone}</a>
             <a href="dashboard.html" style="color:var(--gold);">Demo Reservation Dashboard</a>
+          </div>
+        </div>
+        <div class="top-bar-marquee" aria-label="Hotel check-in times and concierge contact">
+          <div class="top-bar-marquee-track">
+            ${mqGroup}
+            <span aria-hidden="true">${mqGroup}</span>
           </div>
         </div>
       </div>
@@ -73,7 +104,7 @@ function renderShell() {
               <li><a href="about.html" class="nav-link ${act('about.html')}">About</a></li>
               <li><a href="rooms.html" class="nav-link ${act('rooms.html') || act('room-detail.html')}">Rooms &amp; Suites</a></li>
               <li>
-                <a href="dining.html" class="nav-link ${['dining.html','amenities.html','experiences.html','offers.html'].includes(p)?'active':''}">Experience ▾</a>
+                <a href="dining.html" class="nav-link ${['dining.html','amenities.html','experiences.html','offers.html'].includes(p)?'active':''}">Experience ${HOTEL_ICONS.chevronDown}</a>
                 <div class="nav-drop">
                   <a href="amenities.html">Hotel Amenities</a>
                   <a href="dining.html">Restaurant &amp; Dining</a>
@@ -82,14 +113,14 @@ function renderShell() {
                 </div>
               </li>
               <li>
-                <a href="events.html" class="nav-link ${['events.html','meetings.html'].includes(p)?'active':''}">Events ▾</a>
+                <a href="events.html" class="nav-link ${['events.html','meetings.html'].includes(p)?'active':''}">Events ${HOTEL_ICONS.chevronDown}</a>
                 <div class="nav-drop">
                   <a href="events.html">Events &amp; Weddings</a>
                   <a href="meetings.html">Corporate Meetings</a>
                 </div>
               </li>
               <li>
-                <a href="gallery.html" class="nav-link ${['gallery.html','reviews.html','contact.html'].includes(p)?'active':''}">Discover ▾</a>
+                <a href="gallery.html" class="nav-link ${['gallery.html','reviews.html','contact.html'].includes(p)?'active':''}">Discover ${HOTEL_ICONS.chevronDown}</a>
                 <div class="nav-drop">
                   <a href="gallery.html">Photo Gallery</a>
                   <a href="reviews.html">Guest Reviews</a>
@@ -102,7 +133,7 @@ function renderShell() {
 
           <div class="nav-actions">
             <a href="reservation.html" class="btn btn-gold btn-sm">Check Availability</a>
-            <button type="button" class="hamburger" id="open-drawer" aria-label="Open menu">☰</button>
+            <button type="button" class="hamburger" id="open-drawer" aria-label="Open menu">${HOTEL_ICONS.menu}</button>
           </div>
         </div>
       </header>
@@ -200,7 +231,7 @@ function renderShell() {
         </div>
       </footer>
 
-      <a href="${waUrl()}" target="_blank" rel="noopener noreferrer" class="wa-float" aria-label="WhatsApp Concierge">✦ WhatsApp Concierge</a>
+      <a href="${waUrl()}" target="_blank" rel="noopener noreferrer" class="wa-float" aria-label="WhatsApp Concierge">${HOTEL_ICONS.sparkle} WhatsApp Concierge</a>
     `;
   }
 }
@@ -228,9 +259,9 @@ function roomCardHTML(r) {
         <div class="room-price">₹${r.rate.toLocaleString()} <small>/ night (Sample Rate)</small></div>
         <p style="font-size:0.9rem;color:var(--muted);flex:1;margin-bottom:14px;">${r.shortDesc}</p>
         <div class="room-specs">
-          <span>📐 ${r.size}</span>
-          <span>🛏 ${r.bed}</span>
-          <span>👤 ${r.capacityLabel}</span>
+          <span class="icon-inline">${HOTEL_ICONS.ruler} ${r.size}</span>
+          <span class="icon-inline">${HOTEL_ICONS.bed} ${r.bed}</span>
+          <span class="icon-inline">${HOTEL_ICONS.user} ${r.capacityLabel}</span>
         </div>
         <div style="display:flex;gap:10px;">
           <a href="room-detail.html?id=${r.id}" class="btn btn-outline btn-sm" style="flex:1;">View Room</a>
@@ -292,7 +323,7 @@ function initHome() {
   const hrev = document.getElementById("home-reviews");
   if (hrev) hrev.innerHTML = REVIEWS.slice(0, 3).map(r => `
     <article class="card"><div class="card-body">
-      <div style="color:var(--gold);font-size:1rem;margin-bottom:10px;">★★★★★</div>
+      <div style="color:var(--gold);display:flex;gap:2px;margin-bottom:10px;" aria-label="5 out of 5 stars">${FIVE_STARS}</div>
       <p style="font-size:0.93rem;color:var(--muted);flex:1;margin-bottom:16px;">"${r.quote}"</p>
       <strong style="color:var(--charcoal);">${r.name}</strong>
       <span style="font-size:0.8rem;color:var(--brown);">${r.stay}</span>
@@ -374,7 +405,7 @@ function initRoomDetailPage() {
 
         <h4 style="margin-bottom:10px;font-family:'Manrope',sans-serif;text-transform:uppercase;font-size:0.82rem;letter-spacing:0.08em;color:var(--brown);">In-Room Amenities</h4>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:0.88rem;margin-bottom:24px;">
-          ${r.amenities.map(a => `<div><span style="color:var(--gold-dark);font-weight:700;">✦</span> ${a}</div>`).join("")}
+          ${r.amenities.map(a => `<div class="icon-inline"><span style="color:var(--gold-dark);display:inline-flex;">${HOTEL_ICONS.sparkle}</span> ${a}</div>`).join("")}
         </div>
 
         <div style="display:flex;gap:12px;flex-wrap:wrap;">
